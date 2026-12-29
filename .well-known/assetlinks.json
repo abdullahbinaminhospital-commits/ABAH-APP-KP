@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "io.github.abdullahbinaminhospital_commits.twa",
+        "sha256_cert_fingerprints": ["7B:3C:D8:4D:2B:8A:28:14:07:80:90:21:97:24:0F:04:85:36:DE:A3:30:E0:79:F7:C9:EA:91:94:94:35:C2:42"]
+      }
+    }]
