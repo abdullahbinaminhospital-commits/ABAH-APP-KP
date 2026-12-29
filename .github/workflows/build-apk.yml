@@ -16,7 +16,7 @@ jobs:
           mkdir -p www
           for f in *.html *.js *.css *.json *.png *.jpg *.ico; do [ -e "$f" ] && cp "$f" www/; done
           npm init -y
-          npm install @capacitor/core @capacitor/cli @capacitor/android
+          npm install @capacitor/core @capacitor/cli @capacitor/android @capacitor/geolocation
           echo '{"appId":"com.hospital.attendance","appName":"Attendance","webDir":"www"}' > capacitor.config.json
           npx cap add android
           npx cap sync android
