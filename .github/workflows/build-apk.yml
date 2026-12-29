@@ -16,10 +16,11 @@ jobs:
           mkdir -p www
           for f in *.html *.js *.css *.json *.png *.jpg *.ico; do [ -e "$f" ] && cp "$f" www/; done
           npm init -y
-          sed -i 's|</manifest>|<uses-permission android:name="android.permission.RECORD_AUDIO"/></manifest>|' android/app/src/main/AndroidManifest.xml
+          npm install @capacitor/core @capacitor/cli @capacitor/android @capacitor/geolocation @capacitor/camera @capacitor/filesystem
           echo '{"appId":"com.hospital.attendance","appName":"Attendance","webDir":"www"}' > capacitor.config.json
           npx cap add android
           npx cap sync android
+          sed -i 's|</manifest>|<uses-permission android:name="android.permission.RECORD_AUDIO"/></manifest>|' android/app/src/main/AndroidManifest.xml
       - run: cd android && chmod +x gradlew && ./gradlew assembleDebug
       - uses: actions/upload-artifact@v4
         with:
