@@ -1,0 +1,19 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "employees":   { ".read": true, ".write": true },
+    "attendance":  { ".read": true, ".write": true, ".indexOn": ["date", "empId"] },
+    "leaves":      { ".read": true, ".write": true, ".indexOn": ["empId"] },
+    "adjustments": { ".read": true, ".write": true, ".indexOn": ["empId"] },
+    "notices":     { ".read": true, ".write": true },
+    "logs":        { ".read": true, ".write": true },
+    "meta":        { ".read": true, ".write": true },
+    "clocks":      { ".read": true, ".write": true },
+    "photoDates":  { ".read": true, ".write": true },
+    "photos": {
+      ".read": true, ".write": true,
+      "$date": { "$emp": { "$k": { ".validate": "newData.isString() && newData.val().length < 60000" } } }
+    }
+  }
+}
